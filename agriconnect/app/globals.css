@@ -1,0 +1,1293 @@
+/* ============================================================
+   AgriConnect Design System — globals.css
+   Agricultural-first palette, Bootstrap 5 overrides,
+   mobile-first, high-contrast / outdoor-readable
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+/* ----- Design Tokens ----- */
+:root {
+  /* Primary: Deep Agricultural Green */
+  --agri-primary: #1B5E37;
+  --agri-primary-light: #2D7A4F;
+  --agri-primary-lighter: #4CAF6E;
+  --agri-primary-bg: #E8F5E9;
+
+  /* Accent: Warm Amber / Harvest Gold */
+  --agri-accent: #F5A623;
+  --agri-accent-light: #FFD180;
+  --agri-accent-dark: #E09000;
+
+  /* Semantic */
+  --agri-success: #43A047;
+  --agri-warning: #FB8C00;
+  --agri-danger: #E53935;
+  --agri-info: #1E88E5;
+
+  /* Neutrals */
+  --agri-bg: #F4F7F0;
+  --agri-bg-card: #FFFFFF;
+  --agri-bg-sidebar: #0F3D21;
+  --agri-text-primary: #1A2E1A;
+  --agri-text-secondary: #546E54;
+  --agri-text-muted: #8FA98F;
+  --agri-border: #D5E5D5;
+  --agri-border-light: #E8F0E8;
+
+  /* Shadows */
+  --agri-shadow-sm: 0 1px 3px rgba(27, 94, 55, 0.08);
+  --agri-shadow-md: 0 4px 12px rgba(27, 94, 55, 0.1);
+  --agri-shadow-lg: 0 8px 30px rgba(27, 94, 55, 0.12);
+  --agri-shadow-glow: 0 0 20px rgba(45, 122, 79, 0.15);
+
+  /* Radius */
+  --agri-radius-sm: 8px;
+  --agri-radius-md: 12px;
+  --agri-radius-lg: 16px;
+  --agri-radius-xl: 24px;
+
+  /* Transitions */
+  --agri-transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Font */
+  --agri-font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Sidebar */
+  --sidebar-width: 260px;
+  --sidebar-collapsed: 72px;
+  --topnav-height: 64px;
+}
+
+/* ----- Base Reset ----- */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+
+
+body {
+  font-family: var(--agri-font);
+  background: var(--agri-bg);
+  color: var(--agri-text-primary);
+  line-height: 1.6;
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ----- Bootstrap 5 Overrides ----- */
+.btn-primary {
+  background: linear-gradient(135deg, var(--agri-primary) 0%, var(--agri-primary-light) 100%);
+  border: none;
+  border-radius: var(--agri-radius-sm);
+  font-weight: 600;
+  padding: 10px 24px;
+  transition: var(--agri-transition);
+  min-height: 44px;
+}
+.btn-primary:hover {
+  background: linear-gradient(135deg, var(--agri-primary-light) 0%, var(--agri-primary-lighter) 100%);
+  transform: translateY(-1px);
+  box-shadow: var(--agri-shadow-md);
+}
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn-accent {
+  background: linear-gradient(135deg, var(--agri-accent) 0%, var(--agri-accent-dark) 100%);
+  border: none;
+  color: #fff;
+  border-radius: var(--agri-radius-sm);
+  font-weight: 600;
+  padding: 10px 24px;
+  transition: var(--agri-transition);
+  min-height: 44px;
+}
+.btn-accent:hover {
+  background: linear-gradient(135deg, var(--agri-accent-light) 0%, var(--agri-accent) 100%);
+  color: #fff;
+  transform: translateY(-1px);
+  box-shadow: var(--agri-shadow-md);
+}
+
+.btn-outline-primary {
+  border-color: var(--agri-primary);
+  color: var(--agri-primary);
+  border-radius: var(--agri-radius-sm);
+  font-weight: 500;
+  min-height: 44px;
+  transition: var(--agri-transition);
+}
+.btn-outline-primary:hover {
+  background: var(--agri-primary);
+  border-color: var(--agri-primary);
+  color: #fff;
+}
+
+.card {
+  border: 1px solid var(--agri-border-light);
+  border-radius: var(--agri-radius-md);
+  box-shadow: var(--agri-shadow-sm);
+  transition: var(--agri-transition);
+}
+.card:hover {
+  box-shadow: var(--agri-shadow-md);
+}
+
+.form-control, .form-select {
+  border: 1.5px solid var(--agri-border);
+  border-radius: var(--agri-radius-sm);
+  padding: 10px 14px;
+  font-size: 0.95rem;
+  transition: var(--agri-transition);
+  min-height: 44px;
+}
+.form-control:focus, .form-select:focus {
+  border-color: var(--agri-primary-light);
+  box-shadow: 0 0 0 3px rgba(45, 122, 79, 0.15);
+}
+
+.badge {
+  font-weight: 500;
+  padding: 5px 10px;
+  border-radius: 6px;
+  font-size: 0.78rem;
+  letter-spacing: 0.02em;
+}
+
+.table {
+  font-size: 0.9rem;
+}
+.table th {
+  font-weight: 600;
+  color: var(--agri-text-secondary);
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  border-bottom: 2px solid var(--agri-border);
+  padding: 12px 16px;
+}
+.table td {
+  padding: 12px 16px;
+  vertical-align: middle;
+  border-bottom: 1px solid var(--agri-border-light);
+}
+.table tbody tr:hover {
+  background: var(--agri-primary-bg);
+}
+
+/* ----- Layout ----- */
+.app-layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: var(--sidebar-width);
+  background: linear-gradient(180deg, var(--agri-bg-sidebar) 0%, #0A2B16 100%);
+  color: #fff;
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  z-index: 1040;
+  display: flex;
+  flex-direction: column;
+  transition: var(--agri-transition);
+  overflow-y: auto;
+}
+
+.sidebar-brand {
+  padding: 20px 24px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+.sidebar-brand-icon {
+  width: 40px;
+  height: 40px;
+  background: linear-gradient(135deg, var(--agri-primary-lighter) 0%, var(--agri-accent) 100%);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  flex-shrink: 0;
+}
+.sidebar-brand-text {
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.sidebar-brand-sub {
+  font-size: 0.68rem;
+  color: rgba(255,255,255,0.5);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.sidebar-nav {
+  flex: 1;
+  padding: 16px 12px;
+}
+.sidebar-section-label {
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: rgba(255,255,255,0.35);
+  padding: 12px 12px 6px;
+  margin-top: 8px;
+}
+.sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: var(--agri-radius-sm);
+  color: rgba(255,255,255,0.7);
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: var(--agri-transition);
+  margin-bottom: 2px;
+}
+.sidebar-link:hover {
+  background: rgba(255,255,255,0.08);
+  color: #fff;
+  text-decoration: none;
+}
+.sidebar-link.active {
+  background: linear-gradient(135deg, rgba(76, 175, 110, 0.25) 0%, rgba(76, 175, 110, 0.1) 100%);
+  color: var(--agri-primary-lighter);
+  font-weight: 600;
+}
+.sidebar-link i {
+  font-size: 1.1rem;
+  width: 22px;
+  text-align: center;
+}
+
+/* Sidebar close button (mobile only) */
+.sidebar-close-btn {
+  width: 32px;
+  height: 32px;
+  border: none;
+  background: rgba(255,255,255,0.1);
+  color: rgba(255,255,255,0.8);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: var(--agri-transition);
+  flex-shrink: 0;
+  font-size: 0.9rem;
+}
+.sidebar-close-btn:hover {
+  background: rgba(255,255,255,0.2);
+  color: #fff;
+}
+
+/* Sidebar backdrop overlay */
+.sidebar-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 1039;
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.sidebar-overlay.show {
+  display: block;
+  opacity: 1;
+}
+
+/* Main content area */
+.main-content {
+  flex: 1;
+  min-width: 0; /* Crucial for preventing flex blowout */
+  margin-left: var(--sidebar-width);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.topnav {
+  height: var(--topnav-height);
+  background: rgba(255,255,255,0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(0,0,0,0.05);
+  box-shadow: 0 4px 24px rgba(0,0,0,0.02);
+  display: flex;
+  align-items: center;
+  padding: 0 28px;
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+  transition: var(--agri-transition);
+}
+
+.topnav-search {
+  position: relative;
+  flex: 1;
+  max-width: 420px;
+}
+.topnav-search input {
+  padding-left: 40px;
+  background: var(--agri-bg);
+  border: 1px solid var(--agri-border-light);
+}
+.topnav-search i {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--agri-text-muted);
+}
+
+.topnav-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+.topnav-icon-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  border: none;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--agri-text-secondary);
+  transition: var(--agri-transition);
+  position: relative;
+  cursor: pointer;
+}
+.topnav-icon-btn:hover {
+  background: var(--agri-primary-bg);
+  color: var(--agri-primary);
+}
+.topnav-icon-btn .badge-dot {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--agri-danger);
+  border: 2px solid #fff;
+}
+.topnav-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--agri-primary) 0%, var(--agri-primary-lighter) 100%);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.page-content {
+  padding: 28px;
+}
+
+/* ----- Stat Cards ----- */
+.stat-card {
+  border-radius: var(--agri-radius-md);
+  padding: 22px 24px;
+  background: var(--agri-bg-card);
+  border: 1px solid var(--agri-border-light);
+  box-shadow: var(--agri-shadow-sm);
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  position: relative;
+  overflow: hidden;
+}
+.stat-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  border-radius: var(--agri-radius-md) var(--agri-radius-md) 0 0;
+  transition: height 0.3s ease;
+}
+.stat-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--agri-shadow-lg);
+  border-color: transparent;
+}
+.stat-card:hover::before {
+  height: 100%;
+  opacity: 0.03;
+}
+.stat-card.primary::before { background: linear-gradient(135deg, var(--agri-primary), var(--agri-primary-lighter)); }
+.stat-card.accent::before { background: linear-gradient(135deg, var(--agri-accent), var(--agri-accent-dark)); }
+.stat-card.info::before { background: linear-gradient(135deg, var(--agri-info), #42A5F5); }
+.stat-card.success::before { background: linear-gradient(135deg, var(--agri-success), #66BB6A); }
+.stat-card.danger::before { background: linear-gradient(135deg, var(--agri-danger), #EF5350); }
+
+.stat-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+}
+.stat-icon.primary { background: var(--agri-primary-bg); color: var(--agri-primary); }
+.stat-icon.accent { background: #FFF3E0; color: var(--agri-accent-dark); }
+.stat-icon.info { background: #E3F2FD; color: var(--agri-info); }
+.stat-icon.success { background: #E8F5E9; color: var(--agri-success); }
+
+.stat-value {
+  font-size: 1.8rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  color: var(--agri-text-primary);
+}
+.stat-label {
+  font-size: 0.82rem;
+  color: var(--agri-text-secondary);
+  font-weight: 500;
+  margin-top: 2px;
+}
+.stat-change {
+  font-size: 0.75rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px 8px;
+  border-radius: 6px;
+}
+.stat-change.up { background: #E8F5E9; color: var(--agri-success); }
+.stat-change.down { background: #FFEBEE; color: var(--agri-danger); }
+
+/* ----- Completeness Ring ----- */
+.completeness-ring {
+  position: relative;
+  width: 60px;
+  height: 60px;
+}
+.completeness-ring svg {
+  transform: rotate(-90deg);
+}
+.completeness-ring .ring-bg {
+  fill: none;
+  stroke: var(--agri-border-light);
+  stroke-width: 6;
+}
+.completeness-ring .ring-fill {
+  fill: none;
+  stroke-width: 6;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.8s ease;
+}
+.completeness-ring .ring-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--agri-text-primary);
+}
+
+/* ----- Weather Widget ----- */
+.weather-card {
+  border-radius: var(--agri-radius-lg);
+  background: linear-gradient(135deg, #1565C0 0%, #1976D2 40%, #42A5F5 100%);
+  color: #fff;
+  padding: 24px;
+  position: relative;
+  overflow: hidden;
+}
+.weather-card::before {
+  content: '';
+  position: absolute;
+  top: -30px;
+  right: -30px;
+  width: 120px;
+  height: 120px;
+  background: rgba(255,255,255,0.08);
+  border-radius: 50%;
+}
+.weather-card::after {
+  content: '';
+  position: absolute;
+  bottom: -20px;
+  left: 30%;
+  width: 80px;
+  height: 80px;
+  background: rgba(255,255,255,0.05);
+  border-radius: 50%;
+}
+.weather-temp {
+  font-size: 3rem;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+.weather-desc {
+  font-size: 0.95rem;
+  opacity: 0.9;
+  text-transform: capitalize;
+}
+.weather-detail {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.82rem;
+  opacity: 0.85;
+}
+.weather-forecast-strip {
+  display: flex;
+  gap: 4px;
+  margin-top: 16px;
+  overflow-x: auto;
+}
+.weather-forecast-day {
+  flex: 1;
+  min-width: 72px;
+  text-align: center;
+  padding: 10px 8px;
+  background: rgba(255,255,255,0.12);
+  border-radius: var(--agri-radius-sm);
+  backdrop-filter: blur(4px);
+  font-size: 0.78rem;
+}
+.weather-forecast-day .day-name {
+  font-weight: 600;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  opacity: 0.8;
+}
+.weather-forecast-day .day-temp {
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 4px 0;
+}
+.weather-forecast-day .day-rain {
+  font-size: 0.7rem;
+  opacity: 0.7;
+}
+
+/* ----- Activity Feed ----- */
+.activity-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--agri-border-light);
+  transition: var(--agri-transition);
+}
+.activity-item:last-child { border-bottom: none; }
+.activity-item:hover { background: var(--agri-primary-bg); margin: 0 -16px; padding: 14px 16px; border-radius: var(--agri-radius-sm); }
+.activity-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 1rem;
+}
+.activity-icon.green { background: var(--agri-primary-bg); color: var(--agri-primary); }
+.activity-icon.amber { background: #FFF3E0; color: var(--agri-accent-dark); }
+.activity-icon.blue { background: #E3F2FD; color: var(--agri-info); }
+.activity-text { font-size: 0.88rem; font-weight: 500; color: var(--agri-text-primary); }
+.activity-detail { font-size: 0.78rem; color: var(--agri-text-muted); margin-top: 2px; }
+.activity-time { font-size: 0.72rem; color: var(--agri-text-muted); margin-left: auto; white-space: nowrap; }
+
+/* ----- Page Headers ----- */
+.page-header {
+  margin-bottom: 28px;
+}
+.page-title {
+  font-size: 1.6rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--agri-text-primary);
+  margin: 0;
+}
+.page-subtitle {
+  font-size: 0.9rem;
+  color: var(--agri-text-secondary);
+  margin-top: 4px;
+}
+
+/* ----- Quick Action Cards ----- */
+.quick-action {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 20px;
+  border-radius: var(--agri-radius-md);
+  background: var(--agri-bg-card);
+  border: 1.5px solid var(--agri-border-light);
+  text-decoration: none;
+  color: var(--agri-text-primary);
+  transition: var(--agri-transition);
+  cursor: pointer;
+}
+.quick-action:hover {
+  border-color: var(--agri-primary-light);
+  box-shadow: var(--agri-shadow-md);
+  transform: translateY(-2px);
+  text-decoration: none;
+  color: var(--agri-text-primary);
+}
+.quick-action-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  flex-shrink: 0;
+}
+.quick-action-title {
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+.quick-action-desc {
+  font-size: 0.78rem;
+  color: var(--agri-text-muted);
+  margin-top: 1px;
+}
+
+/* ----- Profile Hero ----- */
+.profile-hero {
+  background: linear-gradient(135deg, var(--agri-primary) 0%, var(--agri-primary-light) 50%, var(--agri-primary-lighter) 100%);
+  color: #fff;
+  padding: 32px;
+  border-radius: var(--agri-radius-lg);
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 24px;
+}
+.profile-hero::before {
+  content: '';
+  position: absolute;
+  top: -40px;
+  right: -40px;
+  width: 200px;
+  height: 200px;
+  background: rgba(255,255,255,0.06);
+  border-radius: 50%;
+}
+.profile-avatar {
+  width: 72px;
+  height: 72px;
+  border-radius: 18px;
+  background: rgba(255,255,255,0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.8rem;
+  font-weight: 800;
+  border: 3px solid rgba(255,255,255,0.3);
+}
+.profile-name {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin: 0;
+}
+.profile-meta {
+  font-size: 0.88rem;
+  opacity: 0.85;
+}
+
+/* ----- Crop Season Timeline ----- */
+.season-timeline {
+  position: relative;
+  padding-left: 28px;
+}
+.season-timeline::before {
+  content: '';
+  position: absolute;
+  left: 10px;
+  top: 8px;
+  bottom: 8px;
+  width: 2px;
+  background: var(--agri-border);
+}
+.season-item {
+  position: relative;
+  padding: 14px 0;
+}
+.season-item::before {
+  content: '';
+  position: absolute;
+  left: -22px;
+  top: 20px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 2px solid var(--agri-primary-light);
+  background: #fff;
+}
+.season-item.current::before {
+  background: var(--agri-primary-lighter);
+  border-color: var(--agri-primary);
+  box-shadow: 0 0 0 4px rgba(76, 175, 110, 0.2);
+}
+
+/* ----- Badges / Tags ----- */
+.badge-crop {
+  background: var(--agri-primary-bg);
+  color: var(--agri-primary);
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 0.78rem;
+}
+.badge-season {
+  background: #FFF3E0;
+  color: var(--agri-accent-dark);
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 0.78rem;
+}
+.badge-status {
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+.badge-status.sown { background: #E8F5E9; color: var(--agri-success); }
+.badge-status.planned { background: #E3F2FD; color: var(--agri-info); }
+.badge-status.harvested { background: #FFF3E0; color: var(--agri-accent-dark); }
+.badge-status.delivered { background: #E8F5E9; color: var(--agri-success); }
+
+.badge-grade {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.78rem;
+}
+.badge-grade.A { background: #E8F5E9; color: var(--agri-success); }
+.badge-grade.B { background: #FFF3E0; color: var(--agri-accent-dark); }
+.badge-grade.C { background: #FFEBEE; color: var(--agri-danger); }
+
+/* ----- Empty State ----- */
+.empty-state {
+  text-align: center;
+  padding: 48px 24px;
+  color: var(--agri-text-muted);
+}
+.empty-state i {
+  font-size: 3rem;
+  margin-bottom: 16px;
+  opacity: 0.4;
+}
+
+/* ----- Broadcast Card ----- */
+.broadcast-card {
+  padding: 18px 20px;
+  border-radius: var(--agri-radius-md);
+  border: 1px solid var(--agri-border-light);
+  background: var(--agri-bg-card);
+  margin-bottom: 12px;
+  transition: var(--agri-transition);
+}
+.broadcast-card:hover {
+  box-shadow: var(--agri-shadow-sm);
+}
+.broadcast-channel {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  padding: 3px 8px;
+  border-radius: 5px;
+}
+.broadcast-channel.sms { background: #E3F2FD; color: var(--agri-info); }
+.broadcast-channel.in_app { background: #F3E5F5; color: #7B1FA2; }
+
+/* ----- Mobile Bottom Nav ----- */
+.mobile-bottom-nav {
+  display: none;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: rgba(255,255,255,0.95);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-top: 1px solid rgba(0,0,0,0.05);
+  box-shadow: 0 -4px 20px rgba(0,0,0,0.03);
+  z-index: 1050;
+  padding: 8px 0 calc(8px + env(safe-area-inset-bottom));
+}
+.mobile-bottom-nav-inner {
+  display: flex;
+  justify-content: space-around;
+  max-width: 500px;
+  margin: 0 auto;
+}
+.mobile-nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 12px;
+  color: var(--agri-text-muted);
+  text-decoration: none;
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  transition: all 0.2s cubic-bezier(0.2, 0, 0, 1);
+  border-radius: var(--agri-radius-md);
+  position: relative;
+}
+.mobile-nav-item:hover {
+  color: var(--agri-primary-light);
+  text-decoration: none;
+}
+.mobile-nav-item.active {
+  color: var(--agri-primary);
+  text-decoration: none;
+}
+.mobile-nav-item.active i {
+  transform: translateY(-2px);
+}
+.mobile-nav-item::after {
+  content: '';
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  transform: translateX(-50%) scaleX(0);
+  width: 24px;
+  height: 3px;
+  background: var(--agri-primary);
+  border-radius: 0 0 4px 4px;
+  transition: transform 0.3s cubic-bezier(0.2, 0, 0, 1);
+}
+.mobile-nav-item.active::after {
+  transform: translateX(-50%) scaleX(1);
+}
+.mobile-nav-item i {
+  font-size: 1.3rem;
+  transition: transform 0.2s cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* ----- Filter Bar ----- */
+.filter-bar {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+  align-items: center;
+}
+.filter-bar .form-control,
+.filter-bar .form-select {
+  max-width: 200px;
+  min-height: 40px;
+  font-size: 0.85rem;
+}
+
+/* ----- Pagination ----- */
+.pagination-agri {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: center;
+  margin-top: 24px;
+}
+.pagination-agri .page-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  border: 1px solid var(--agri-border);
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: var(--agri-transition);
+  color: var(--agri-text-secondary);
+}
+.pagination-agri .page-btn:hover {
+  border-color: var(--agri-primary-light);
+  color: var(--agri-primary);
+}
+.pagination-agri .page-btn.active {
+  background: var(--agri-primary);
+  color: #fff;
+  border-color: var(--agri-primary);
+}
+
+/* ----- Tabs ----- */
+.nav-tabs-agri {
+  border-bottom: 2px solid var(--agri-border-light);
+  display: flex;
+  gap: 4px;
+  margin-bottom: 24px;
+}
+.nav-tab-item {
+  padding: 10px 20px;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--agri-text-muted);
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -2px;
+  transition: var(--agri-transition);
+  cursor: pointer;
+  border-radius: var(--agri-radius-sm) var(--agri-radius-sm) 0 0;
+}
+.nav-tab-item:hover {
+  color: var(--agri-text-primary);
+  background: var(--agri-primary-bg);
+  text-decoration: none;
+}
+.nav-tab-item.active {
+  color: var(--agri-primary);
+  border-bottom-color: var(--agri-primary);
+  font-weight: 600;
+}
+
+/* ----- Form Sections ----- */
+.form-section {
+  margin-bottom: 32px;
+}
+.form-section-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--agri-text-primary);
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.form-section-title i {
+  color: var(--agri-primary);
+}
+
+/* ----- Animations ----- */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+.animate-fade-in { animation: fadeInUp 0.4s ease forwards; }
+.animate-slide-in { animation: slideInLeft 0.3s ease forwards; }
+
+/* Staggered animation delays */
+.stagger-1 { animation-delay: 0.05s; opacity: 0; }
+.stagger-2 { animation-delay: 0.1s; opacity: 0; }
+.stagger-3 { animation-delay: 0.15s; opacity: 0; }
+.stagger-4 { animation-delay: 0.2s; opacity: 0; }
+
+/* =============================================================
+   RESPONSIVE SYSTEM
+   ============================================================= */
+
+/* ── ≤991px: Tablet / mobile — sidebar becomes a drawer ──── */
+@media (max-width: 991px) {
+  .sidebar {
+    transform: translateX(-100%);
+    box-shadow: none;
+  }
+  .sidebar.show {
+    transform: translateX(0);
+    box-shadow: 4px 0 32px rgba(0, 0, 0, 0.35);
+  }
+  /* Enable overlay element — pointer-events + opacity toggle visibility */
+  .sidebar-overlay {
+    display: block;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+  .sidebar-overlay.show {
+    pointer-events: all;
+    opacity: 1;
+  }
+  .main-content {
+    margin-left: 0;
+  }
+  .mobile-bottom-nav {
+    display: block;
+  }
+  .page-content {
+    padding: 20px 16px;
+    padding-bottom: 88px;
+  }
+  .topnav {
+    padding: 0 16px;
+  }
+  /* Page headers stack on tablet/mobile */
+  .page-header {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 12px !important;
+  }
+  .page-header > div:last-child,
+  .page-header > a:last-child {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .page-header > div:last-child .btn,
+  .page-header > a:last-child {
+    flex: 1;
+    text-align: center;
+  }
+  /* Farmer profile hero compact */
+  .profile-hero {
+    padding: 24px;
+  }
+}
+
+/* ── ≥768px & ≤991px: Tablet — 2-col stat grid ──────────── */
+@media (min-width: 768px) and (max-width: 991px) {
+  .row.g-3 > .col-6.col-lg-3 {
+    flex: 0 0 50%;
+    max-width: 50%;
+  }
+}
+
+/* ── ≤767px: Mobile — layout collapses to single column ──── */
+@media (max-width: 767px) {
+  /* Scrollable tab bars — no wrapping */
+  .nav-tabs-agri {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 1px;
+  }
+  .nav-tabs-agri::-webkit-scrollbar { display: none; }
+  .nav-tab-item {
+    white-space: nowrap;
+    padding: 10px 14px;
+    font-size: 0.82rem;
+    flex-shrink: 0;
+  }
+
+  /* All dashboard columns collapse to full width on mobile */
+  .row.g-4 > .col-lg-8,
+  .row.g-4 > .col-lg-6,
+  .row.g-4 > .col-lg-4,
+  .row.g-4 > .col-md-6 {
+    width: 100%;
+  }
+
+  /* Stat grid stays 2-col on mobile */
+  .row.g-3 > .col-6.col-lg-3 {
+    flex: 0 0 50%;
+    max-width: 50%;
+  }
+
+  /* Filter bar wraps */
+  .filter-bar {
+    gap: 8px;
+  }
+  .filter-bar .form-control,
+  .filter-bar .form-select {
+    max-width: 100%;
+    flex: 1;
+  }
+
+  /* Chatbot page height fix */
+  .chat-page-wrapper {
+    height: calc(100dvh - 136px);
+  }
+}
+
+/* ── ≤575px: Small phones ────────────────────────────────── */
+@media (max-width: 575px) {
+  /* Stat cards */
+  .stat-card {
+    padding: 14px 16px;
+  }
+  .stat-icon {
+    width: 38px;
+    height: 38px;
+    font-size: 1rem;
+  }
+  .stat-value {
+    font-size: 1.3rem;
+  }
+  .stat-label {
+    font-size: 0.76rem;
+  }
+  .stat-change {
+    font-size: 0.7rem;
+  }
+
+  /* Typography */
+  .page-title {
+    font-size: 1.2rem;
+  }
+  .page-subtitle {
+    font-size: 0.82rem;
+  }
+
+  /* Cards */
+  .card-body {
+    padding: 1rem !important;
+  }
+
+  /* Farmer profile hero */
+  .profile-hero {
+    padding: 16px;
+    border-radius: var(--agri-radius-md);
+  }
+  .profile-avatar {
+    width: 48px;
+    height: 48px;
+    font-size: 1.2rem;
+    border-radius: 12px;
+    border-width: 2px;
+  }
+  .profile-name {
+    font-size: 1.1rem;
+  }
+  .profile-meta {
+    font-size: 0.78rem;
+    gap: 6px !important;
+    flex-wrap: wrap !important;
+  }
+
+  /* Tables — always scrollable on phones */
+  .table-responsive {
+    border-radius: var(--agri-radius-sm);
+  }
+  .table-responsive .table {
+    font-size: 0.82rem;
+    min-width: 480px; /* Force scroll instead of squishing */
+  }
+  .table th,
+  .table td {
+    padding: 10px 12px;
+  }
+
+  /* Weather widget */
+  .weather-card {
+    padding: 16px;
+  }
+  .weather-temp {
+    font-size: 2.4rem;
+  }
+  .weather-forecast-strip {
+    gap: 4px;
+  }
+  .weather-forecast-day {
+    min-width: 58px;
+    padding: 8px 5px;
+    font-size: 0.72rem;
+  }
+  .weather-forecast-day .day-temp {
+    font-size: 0.9rem;
+  }
+
+  /* Activity feed */
+  .activity-item {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .activity-time {
+    width: 100%;
+    margin-left: 52px;
+    margin-top: 2px;
+    font-size: 0.7rem;
+  }
+
+  /* Quick actions */
+  .quick-action {
+    padding: 12px 14px;
+  }
+  .quick-action-icon {
+    width: 36px;
+    height: 36px;
+    font-size: 0.95rem;
+  }
+  .quick-action-title {
+    font-size: 0.85rem;
+  }
+
+  /* Broadcasts */
+  .broadcast-card {
+    padding: 14px;
+  }
+
+  /* Filter bar — full width stack */
+  .filter-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  /* Form action buttons — full width row */
+  .d-flex.flex-wrap.gap-3 .btn {
+    flex: 1 1 0;
+    min-width: 120px;
+  }
+
+  /* Stat grid — stays 2×2 even on small phones */
+  .row.g-3 > .col-6.col-lg-3 {
+    flex: 0 0 50%;
+    max-width: 50%;
+  }
+
+  /* Empty state smaller on phones */
+  .empty-state {
+    padding: 32px 16px;
+  }
+  .empty-state i {
+    font-size: 2.4rem;
+  }
+
+  /* Pagination */
+  .pagination-agri .page-btn {
+    width: 32px;
+    height: 32px;
+    font-size: 0.8rem;
+  }
+}
+

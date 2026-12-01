@@ -1,0 +1,118 @@
+# ==============================================================================
+# AgriConnect Unified OCI Rootfs Build Definition (Optimized Production)
+# Target: Shellbox.dev Firecracker MicroVM (systemd init)
+# Expected Image Size: ~1.2 GB - 1.4 GB (reduced from 2.95 GB)
+# ==============================================================================
+FROM ubuntu:24.04 AS runtime-rootfs
+
+ENV DEBIAN_FRONTEND=noninteractive
+ENV NODE_ENV=production
+ENV PYTHONUNBUFFERED=1
+
+# ------------------------------------------------------------------------------
+# Layer 1: Base Operating System & Init Infrastructure
+# ------------------------------------------------------------------------------
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    systemd \
+    systemd-sysv \
+    dbus \
+    ca-certificates \
+    curl \
+    gnupg \
+    libgomp1 \
+    nginx \
+    screen \
+    && apt-get clean \
+    && rm -rf /var/lib/apt/lists/* /tmp/* /var/tmp/* /usr/share/doc/* /usr/share/man/* /usr/share/locale/*
+
+# ------------------------------------------------------------------------------
+# Layer 2: Infrastructure Runtimes (PostgreSQL 18 + NodeSource 24 + Python 3.12)
+# NOTE: gcc and python3-dev are intentionally OMITTED. All Python dependencies
+# are installed from pre-compiled manylinux wheels, avoiding 250MB trapped layer bloat.
+# ------------------------------------------------------------------------------
+RUN install -d -m 0755 /etc/apt/keyrings && \
+    curl -fsSL https://www.postgresql.org/media/keys/ACCC4CF8.asc | \
+      gpg --dearmor --yes -o /etc/apt/keyrings/postgresql.gpg && \
+    chmod 0644 /etc/apt/keyrings/postgresql.gpg && \
+    echo "deb [signed-by=/etc/apt/keyrings/postgresql.gpg] https://apt.postgresql.org/pub/repos/apt noble-pgdg main" \
+      > /etc/apt/sources.list.d/pgdg.list && \
+    curl -fsSL https://deb.nodesource.com/setup_24.x | bash - && \
+    apt-get update && apt-get install -y --no-install-recommends \
+      postgresql-18 \
+      postgresql-client-18 \
+      postgresql-18-postgis-3 \
+      nodejs \
+      python3 \
+      python3-pip \
+    && apt-get clean \
+    && rm -rf /var/lib/apt/lists/* /tmp/* /var/tmp/* /usr/share/doc/* /usr/share/man/* /usr/share/locale/*
+
+# ------------------------------------------------------------------------------
+# Layer 3: Python Global Dependencies (No Virtualenv, Cleaned Tests & Cache)
+# ------------------------------------------------------------------------------
+WORKDIR /var/www/advisory-api
+COPY disease-pest-pop-imd-advisory-api-v3/requirements.txt ./
+RUN pip3 install --no-cache-dir --break-system-packages -r requirements.txt && \
+    rm -rf /usr/local/lib/python3.12/dist-packages/googleapiclient/discovery_cache/documents && \
+    find /usr/local/lib/python3.12/dist-packages/ -type d \( -name "tests" -o -name "test" -o -name "testing" \) -exec rm -rf {} + 2>/dev/null && \
+    find /usr/local/lib/python3.12/dist-packages/ -name "*.pyc" -delete 2>/dev/null && \
+    find /usr/local/lib/python3.12/dist-packages/ -type d -name "__pycache__" -exec rm -rf {} + 2>/dev/null && \
+    rm -rf /root/.cache
+
+# Copy Advisory API application source directly with www-data ownership
+# (Ensures .dockerignore blocks venv/.git, preventing trapped layer bloat)
+COPY --chown=www-data:www-data disease-pest-pop-imd-advisory-api-v3/ ./
+
+# ------------------------------------------------------------------------------
+# Layer 4: AgriConnect Next.js Production Build (Standalone Optimization)
+# ------------------------------------------------------------------------------
+WORKDIR /var/www/agriconnect
+COPY --chown=www-data:www-data agriconnect/ ./
+# 1. npm ci installs dependencies
+# 2. npm run build compiles standalone Next.js bundle into .next/standalone (~42MB)
+# 3. Copy public assets and static build chunks into .next/standalone
+# 4. Remove heavy build-time root node_modules (~730MB), compiler cache, and npm cache
+# 5. Symlink .next/standalone/node_modules as ./node_modules so DB scripts (setup-db/seed) find 'pg'
+RUN npm ci --legacy-peer-deps && \
+    npm run build && \
+    cp -r public .next/standalone/ && \
+    cp -r .next/static .next/standalone/.next/ && \
+    rm -rf node_modules /root/.npm .next/cache .git && \
+    ln -s .next/standalone/node_modules ./node_modules && \
+    chown -R www-data:www-data /var/www/agriconnect
+
+# ------------------------------------------------------------------------------
+# Layer 5: Template Database, PostGIS & Schema Setup
+# ------------------------------------------------------------------------------
+# Initialize base Postgres template, enable PostGIS, create schema, and checkpoint WAL
+# (Seeding is left for runtime via: node --experimental-vm-modules scripts/seed.js)
+RUN service postgresql start && \
+    su - postgres -c "psql -c \"CREATE USER agriconnect WITH PASSWORD 'agriconnect123';\"" && \
+    su - postgres -c "psql -c \"CREATE DATABASE agriconnect OWNER agriconnect;\"" && \
+    su - postgres -c "psql -c \"GRANT ALL PRIVILEGES ON DATABASE agriconnect TO agriconnect;\"" && \
+    su - postgres -c "psql -d agriconnect -c \"CREATE EXTENSION IF NOT EXISTS postgis;\"" && \
+    cd /var/www/agriconnect && \
+    DATABASE_URL="postgresql://agriconnect:agriconnect123@127.0.0.1:5432/agriconnect" npm run setup-db && \
+    su - postgres -c "vacuumdb -d agriconnect -z" && \
+    su - postgres -c "psql -c \"CHECKPOINT;\"" && \
+    service postgresql stop
+
+# ------------------------------------------------------------------------------
+# Layer 6: Systemd Units, Nginx Reverse Proxy, Secrets Placeholder & Signal Handling
+# ------------------------------------------------------------------------------
+COPY systemd/advisory-fastapi.service /etc/systemd/system/advisory-fastapi.service
+COPY systemd/agriconnect.service /etc/systemd/system/agriconnect.service
+COPY nginx/default.conf /etc/nginx/sites-available/default
+RUN chmod 0644 /etc/systemd/system/advisory-fastapi.service /etc/systemd/system/agriconnect.service /etc/nginx/sites-available/default && \
+    ln -sf /etc/nginx/sites-available/default /etc/nginx/sites-enabled/default && \
+    nginx -t && \
+    systemctl enable postgresql && \
+    systemctl enable advisory-fastapi.service && \
+    systemctl enable agriconnect.service && \
+    systemctl enable nginx && \
+    mkdir -p /etc/agriconnect/secrets /var/www/vhosts/htdocs && \
+    chmod 0750 /etc/agriconnect/secrets && \
+    chown root:www-data /etc/agriconnect/secrets
+
+# Firecracker microVM init execution point
+STOPSIGNAL SIGRTMIN+3

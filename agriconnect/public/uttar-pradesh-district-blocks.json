@@ -1,0 +1,241 @@
+[
+  {
+    "district": "AGRA",
+    "district_center": { "latitude": 27.1767, "longitude": 78.0081 },
+    "blocks": [
+      { "name": "ACHHNERA", "latitude": 27.1814, "longitude": 77.7615 },
+      { "name": "AKOLA", "latitude": 27.1523, "longitude": 77.8712 },
+      { "name": "BAH", "latitude": 26.8724, "longitude": 78.5912 },
+      { "name": "BARAULI AHEER", "latitude": 27.1214, "longitude": 78.0521 },
+      { "name": "BICHPURI", "latitude": 27.2014, "longitude": 77.9021 },
+      { "name": "ETMAPPUR", "latitude": 27.2341, "longitude": 78.2014 },
+      { "name": "FATEHABAD", "latitude": 27.1000, "longitude": 78.3100 },
+      { "name": "FATEHPUR SIKRI", "latitude": 27.0945, "longitude": 77.6679 },
+      { "name": "JAGNER", "latitude": 26.8621, "longitude": 77.6124 },
+      { "name": "JAITPUR KALAN", "latitude": 26.9421, "longitude": 78.6124 },
+      { "name": "KHANDAULI", "latitude": 27.3021, "longitude": 78.0621 },
+      { "name": "KHERAGARH", "latitude": 26.9412, "longitude": 77.8124 },
+      { "name": "PINAHAT", "latitude": 26.8821, "longitude": 78.3821 },
+      { "name": "SAIYAR", "latitude": 27.0521, "longitude": 77.9214 },
+      { "name": "SHAMSHABAD", "latitude": 27.0214, "longitude": 78.1214 }
+    ]
+  },
+  {
+    "district": "ALIGARH",
+    "district_center": { "latitude": 27.8974, "longitude": 78.0880 },
+    "blocks": [
+      { "name": "AKRABAD", "latitude": 27.8124, "longitude": 78.2821 },
+      { "name": "ATRAULI", "latitude": 28.0312, "longitude": 78.2914 },
+      { "name": "BIJOLI", "latitude": 28.1214, "longitude": 78.3521 },
+      { "name": "CHANDAUS", "latitude": 28.0921, "longitude": 77.8521 },
+      { "name": "DHANIPUR", "latitude": 27.8821, "longitude": 78.1321 },
+      { "name": "GANGIRI", "latitude": 27.9521, "longitude": 78.4124 },
+      { "name": "GONDA", "latitude": 27.8214, "longitude": 77.8821 },
+      { "name": "IGLAS", "latitude": 27.7124, "longitude": 77.9321 },
+      { "name": "JAWAN SIKANDARPUR", "latitude": 28.0124, "longitude": 78.1521 },
+      { "name": "KHAIR", "latitude": 27.9421, "longitude": 77.8421 },
+      { "name": "LODHA", "latitude": 27.9124, "longitude": 78.0214 },
+      { "name": "TAPAL", "latitude": 28.0124, "longitude": 77.6124 }
+    ]
+  },
+  {
+    "district": "AMBEDKAR NAGAR",
+    "district_center": { "latitude": 26.4495, "longitude": 82.6841 },
+    "blocks": [
+      { "name": "AKBARPUR", "latitude": 26.4495, "longitude": 82.6841 },
+      { "name": "BASKHARI", "latitude": 26.4712, "longitude": 82.9124 },
+      { "name": "BHIYAON", "latitude": 26.2521, "longitude": 82.8821 },
+      { "name": "JAHANGIRGANJ", "latitude": 26.3821, "longitude": 83.1214 },
+      { "name": "JALALPUR", "latitude": 26.3124, "longitude": 82.7421 },
+      { "name": "KATEHARI", "latitude": 26.5421, "longitude": 82.5214 },
+      { "name": "RAMNAGAR", "latitude": 26.3412, "longitude": 83.0214 },
+      { "name": "TANDA", "latitude": 26.5521, "longitude": 82.6521 },
+      { "name": "TIWRI GANJ", "latitude": 26.4124, "longitude": 82.6214 }
+    ]
+  },
+  {
+    "district": "AMETHI",
+    "district_center": { "latitude": 26.1542, "longitude": 81.8142 },
+    "blocks": [
+      { "name": "AMETHI", "latitude": 26.1542, "longitude": 81.8142 },
+      { "name": "BAHADURPUR", "latitude": 26.2821, "longitude": 81.5214 },
+      { "name": "BHADAR", "latitude": 26.0821, "longitude": 81.9521 },
+      { "name": "BHAWAN BAHADUR NAGAR", "latitude": 26.2321, "longitude": 81.6521 },
+      { "name": "BHETUA", "latitude": 26.2124, "longitude": 81.7821 },
+      { "name": "GAURIGANJ", "latitude": 26.2124, "longitude": 81.6942 },
+      { "name": "JAGDISHPUR", "latitude": 26.4521, "longitude": 81.6214 },
+      { "name": "JAMO", "latitude": 26.3521, "longitude": 81.6521 },
+      { "name": "MUSAFIRKHANA", "latitude": 26.3712, "longitude": 81.8012 },
+      { "name": "SANGRAMPUR", "latitude": 26.0521, "longitude": 81.8214 },
+      { "name": "SHAHGARH", "latitude": 26.2821, "longitude": 81.8921 },
+      { "name": "SHUKUL BAZAR", "latitude": 26.5124, "longitude": 81.6521 },
+      { "name": "TILOI", "latitude": 26.3921, "longitude": 81.5021 }
+    ]
+  },
+  {
+    "district": "AYODHYA",
+    "district_center": { "latitude": 26.7922, "longitude": 82.1998 },
+    "blocks": [
+      { "name": "AMANIGANJ", "latitude": 26.6821, "longitude": 81.8521 },
+      { "name": "BIKAPUR", "latitude": 26.6012, "longitude": 82.1321 },
+      { "name": "HARINGTINGANJ", "latitude": 26.6214, "longitude": 81.9821 },
+      { "name": "MASODHA", "latitude": 26.7214, "longitude": 82.1521 },
+      { "name": "MAWAI", "latitude": 26.8521, "longitude": 81.6821 },
+      { "name": "MAYA BAZAR", "latitude": 26.7124, "longitude": 82.3521 },
+      { "name": "MILKIPUR", "latitude": 26.6921, "longitude": 81.9124 },
+      { "name": "PURABAZAR", "latitude": 26.7521, "longitude": 82.2821 },
+      { "name": "RUDALI", "latitude": 26.7521, "longitude": 81.7521 },
+      { "name": "SOHAWAL", "latitude": 26.7612, "longitude": 82.0124 },
+      { "name": "TARUN", "latitude": 26.5521, "longitude": 82.2521 }
+    ]
+  },
+  {
+    "district": "AZAMGARH",
+    "district_center": { "latitude": 26.0684, "longitude": 83.1842 },
+    "blocks": [
+      { "name": "AHIRAULA", "latitude": 26.1521, "longitude": 82.8821 },
+      { "name": "ATRAULIA", "latitude": 26.3321, "longitude": 82.9521 },
+      { "name": "AZAMATGARH", "latitude": 26.1214, "longitude": 83.4214 },
+      { "name": "BILARIAGANJ", "latitude": 26.2021, "longitude": 83.2214 },
+      { "name": "JAHANAGANJ", "latitude": 25.9821, "longitude": 83.3124 },
+      { "name": "KOELSA", "latitude": 26.2214, "longitude": 83.0521 },
+      { "name": "LALGANJ", "latitude": 25.8021, "longitude": 82.9521 },
+      { "name": "MAHARAJGANJ", "latitude": 26.2521, "longitude": 83.1214 },
+      { "name": "MARTINGANJ", "latitude": 25.8214, "longitude": 82.8521 },
+      { "name": "MEHNAGAR", "latitude": 25.8821, "longitude": 83.1214 },
+      { "name": "MIRZAPUR", "latitude": 26.0214, "longitude": 83.0521 },
+      { "name": "MOHAMMADPUR", "latitude": 25.9214, "longitude": 83.0214 },
+      { "name": "PALHANA", "latitude": 25.7521, "longitude": 83.0821 },
+      { "name": "PAWAI", "latitude": 26.2021, "longitude": 82.7821 },
+      { "name": "PHOOLPUR", "latitude": 26.0821, "longitude": 82.8821 },
+      { "name": "RANI KI SARAI", "latitude": 26.0214, "longitude": 83.1214 },
+      { "name": "SATHIAON", "latitude": 26.0521, "longitude": 83.2821 },
+      { "name": "TARWA", "latitude": 25.7521, "longitude": 83.2214 },
+      { "name": "THEKMA", "latitude": 25.8821, "longitude": 82.9214 }
+    ]
+  },
+  {
+    "district": "BAREILLY",
+    "district_center": { "latitude": 28.3670, "longitude": 79.4304 },
+    "blocks": [
+      { "name": "BAHERI", "latitude": 28.7821, "longitude": 79.5021 },
+      { "name": "BHADURA", "latitude": 28.4521, "longitude": 79.2821 },
+      { "name": "BHOJIPURA", "latitude": 28.5021, "longitude": 79.4521 },
+      { "name": "BHUTA", "latitude": 28.2521, "longitude": 79.5821 },
+      { "name": "BITHRI CHAINPUR", "latitude": 28.3321, "longitude": 79.5214 },
+      { "name": "DAMKHORA", "latitude": 28.7214, "longitude": 79.4214 },
+      { "name": "FARIDPUR", "latitude": 28.2124, "longitude": 79.5421 },
+      { "name": "FATEHGANJ PASHCHIMI", "latitude": 28.4521, "longitude": 79.3124 },
+      { "name": "FATEHGANJ PURVI", "latitude": 28.1021, "longitude": 79.7214 },
+      { "name": "KYARA", "latitude": 28.2821, "longitude": 79.4124 },
+      { "name": "MAJHGAWAN", "latitude": 28.3521, "longitude": 79.1521 },
+      { "name": "MIRGANJ", "latitude": 28.5521, "longitude": 79.2021 },
+      { "name": "NAWABGANJ", "latitude": 28.5421, "longitude": 79.6321 },
+      { "name": "RAMNAGAR", "latitude": 28.3821, "longitude": 79.1821 },
+      { "name": "RICHA", "latitude": 28.7021, "longitude": 79.5521 },
+      { "name": "SHERGARH", "latitude": 28.6521, "longitude": 79.3521 }
+    ]
+  },
+  {
+    "district": "GORAKHPUR",
+    "district_center": { "latitude": 26.7606, "longitude": 83.3732 },
+    "blocks": [
+      { "name": "BADHALGANJ", "latitude": 26.2821, "longitude": 83.5021 },
+      { "name": "BANSGAON", "latitude": 26.5600, "longitude": 83.3500 },
+      { "name": "BELGHAT", "latitude": 26.4521, "longitude": 83.2214 },
+      { "name": "BHAURABARI", "latitude": 26.6521, "longitude": 83.4521 },
+      { "name": "BRAHMPUR", "latitude": 26.6021, "longitude": 83.5821 },
+      { "name": "CAMPIERGANJ", "latitude": 27.0214, "longitude": 83.3521 },
+      { "name": "CHARGAWAN", "latitude": 26.8021, "longitude": 83.3921 },
+      { "name": "GAGHA", "latitude": 26.4214, "longitude": 83.4821 },
+      { "name": "GOLA", "latitude": 26.3521, "longitude": 83.3521 },
+      { "name": "JANGAL KAURIA", "latitude": 26.8521, "longitude": 83.2821 },
+      { "name": "KHAJANI", "latitude": 26.6521, "longitude": 83.2021 },
+      { "name": "KHORABAR", "latitude": 26.7021, "longitude": 83.4214 },
+      { "name": "PALI", "latitude": 26.7521, "longitude": 83.1521 },
+      { "name": "PIPRAICH", "latitude": 26.8321, "longitude": 83.5214 },
+      { "name": "PIPROULI", "latitude": 26.7124, "longitude": 83.2821 },
+      { "name": "SARDARNAGAR", "latitude": 26.7021, "longitude": 83.6021 },
+      { "name": "SAHJANWA", "latitude": 26.7600, "longitude": 83.1800 },
+      { "name": "URWA", "latitude": 26.4821, "longitude": 83.3821 }
+    ]
+  },
+  {
+    "district": "KANPUR NAGAR",
+    "district_center": { "latitude": 26.4499, "longitude": 80.3319 },
+    "blocks": [
+      { "name": "BILHAUR", "latitude": 26.8521, "longitude": 80.0521 },
+      { "name": "BHAURI", "latitude": 26.7214, "longitude": 80.0821 },
+      { "name": "GHATAMPUR", "latitude": 26.1521, "longitude": 80.1721 },
+      { "name": "KALYANPUR", "latitude": 26.4921, "longitude": 80.2521 },
+      { "name": "KAKWAN", "latitude": 26.8821, "longitude": 79.9521 },
+      { "name": "PATARA", "latitude": 26.2521, "longitude": 80.1521 },
+      { "name": "SARSOL", "latitude": 26.2821, "longitude": 80.5214 },
+      { "name": "SHIVRAJPUR", "latitude": 26.6821, "longitude": 80.1521 },
+      { "name": "VIDHUNU", "latitude": 26.3521, "longitude": 80.2821 }
+    ]
+  },
+  {
+    "district": "LUCKNOW",
+    "district_center": { "latitude": 26.8467, "longitude": 80.9462 },
+    "blocks": [
+      { "name": "BAKSHI KA TALAB", "latitude": 27.0200, "longitude": 80.9200 },
+      { "name": "CHINHAT", "latitude": 26.8821, "longitude": 81.0521 },
+      { "name": "GOSAINGANJ", "latitude": 26.7721, "longitude": 81.1214 },
+      { "name": "ITAUNJA", "latitude": 27.0821, "longitude": 80.8521 },
+      { "name": "KAKORI", "latitude": 26.8821, "longitude": 80.8021 },
+      { "name": "MAL", "latitude": 27.0214, "longitude": 80.7214 },
+      { "name": "MALIHABAD", "latitude": 26.9200, "longitude": 80.7100 },
+      { "name": "MOHANLALGANJ", "latitude": 26.6800, "longitude": 80.9700 },
+      { "name": "SAROJINI NAGAR", "latitude": 26.7500, "longitude": 80.8800 }
+    ]
+  },
+  {
+    "district": "MEERUT",
+    "district_center": { "latitude": 28.9845, "longitude": 77.7064 },
+    "blocks": [
+      { "name": "MAWANA", "latitude": 29.1000, "longitude": 77.9200 }
+    ]
+  },
+  {
+    "district": "PRAYAGRAJ",
+    "district_center": { "latitude": 25.4358, "longitude": 81.8463 },
+    "blocks": [
+      { "name": "BAHADURPUR", "latitude": 25.4214, "longitude": 81.9821 },
+      { "name": "BAHERIA", "latitude": 25.5521, "longitude": 81.9214 },
+      { "name": "CHAKA", "latitude": 25.3821, "longitude": 81.8521 },
+      { "name": "DHANUPUR", "latitude": 25.4214, "longitude": 82.2021 },
+      { "name": "HANDIA", "latitude": 25.3621, "longitude": 82.1821 },
+      { "name": "HOLAGARH", "latitude": 25.6521, "longitude": 81.7821 },
+      { "name": "JASRA", "latitude": 25.2821, "longitude": 81.6521 },
+      { "name": "KARAUNDHI", "latitude": 25.4821, "longitude": 81.7021 },
+      { "name": "KARCHHANA", "latitude": 25.3500, "longitude": 81.9300 },
+      { "name": "KAUDHIARA", "latitude": 25.2821, "longitude": 81.8821 },
+      { "name": "KORAON", "latitude": 24.9821, "longitude": 82.0521 },
+      { "name": "MAWAIYA", "latitude": 25.1821, "longitude": 82.0214 },
+      { "name": "MAU AIMA", "latitude": 25.6821, "longitude": 81.9214 },
+      { "name": "MEJA", "latitude": 25.1521, "longitude": 82.1214 },
+      { "name": "PHULPUR", "latitude": 25.5500, "longitude": 82.0700 },
+      { "name": "PRATAPGANJ", "latitude": 25.6021, "longitude": 81.8521 },
+      { "name": "SAIDABAD", "latitude": 25.3521, "longitude": 82.0821 },
+      { "name": "SHANKARGARH", "latitude": 25.1821, "longitude": 81.6021 },
+      { "name": "SHRINGVERPUR DHAM", "latitude": 25.5821, "longitude": 81.6521 },
+      { "name": "SORAON", "latitude": 25.5821, "longitude": 81.8521 },
+      { "name": "URWA", "latitude": 25.2214, "longitude": 82.2021 }
+    ]
+  },
+  {
+    "district": "VARANASI",
+    "district_center": { "latitude": 25.3176, "longitude": 82.9739 },
+    "blocks": [
+      { "name": "ARAZILINE", "latitude": 25.2821, "longitude": 82.8821 },
+      { "name": "BARAGAON", "latitude": 25.4521, "longitude": 82.8214 },
+      { "name": "CHIRAIGAON", "latitude": 25.3821, "longitude": 83.0821 },
+      { "name": "CHOLAPUR", "latitude": 25.4521, "longitude": 83.0214 },
+      { "name": "HARAHUA", "latitude": 25.3800, "longitude": 82.9500 },
+      { "name": "KASHI VIDYAPEETH", "latitude": 25.3176, "longitude": 82.9739 },
+      { "name": "PINDRA", "latitude": 25.4800, "longitude": 82.8400 },
+      { "name": "SEVAPURI", "latitude": 25.3300, "longitude": 82.8000 }
+    ]
+  }
+]
