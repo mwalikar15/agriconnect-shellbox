@@ -3,6 +3,8 @@
 .env.*
 !.env.example
 client_secrets.json
+gee_service_account.json
+*.secret*
 *.pem
 *.key
 
