@@ -1,0 +1,31 @@
+[Unit]
+Description=AgriConnect Next.js Production Service
+After=network.target postgresql.service advisory-fastapi.service
+Wants=postgresql.service advisory-fastapi.service
+
+[Service]
+Type=simple
+User=www-data
+Group=www-data
+WorkingDirectory=/var/www/agriconnect
+EnvironmentFile=-/etc/agriconnect/secrets/agriconnect.env
+EnvironmentFile=-/var/www/agriconnect/.env.local
+Environment=NODE_ENV=production
+Environment=PORT=3000
+Environment=HOSTNAME=0.0.0.0
+Environment=ADVISORY_API_URL=http://127.0.0.1:8000
+
+# Readiness Barrier: Do not start Next.js until Postgres socket and FastAPI /docs respond
+ExecStartPre=/bin/bash -c 'until /usr/bin/pg_isready -h 127.0.0.1 -p 5432; do sleep 1; done'
+ExecStartPre=/bin/bash -c 'until /usr/bin/curl -s http://127.0.0.1:8000/docs > /dev/null; do sleep 1; done'
+
+ExecStart=/usr/bin/node /var/www/agriconnect/.next/standalone/server.js
+Restart=always
+RestartSec=5s
+LimitNOFILE=65535
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
+

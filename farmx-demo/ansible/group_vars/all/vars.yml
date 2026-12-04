@@ -1,0 +1,25 @@
+---
+# Local repository paths on your control machine (synced via rsync/synchronize)
+farmx_local_path: "/home/manju/code/github/farmx"
+disease_api_local_path: "/home/manju/code/github/disease-api"
+
+# Remote application paths on the Shellbox MicroVM
+advisory_remote_path: "/var/www/advisory-api"
+agriconnect_remote_path: "/var/www/agriconnect"
+secrets_dir: "/etc/agriconnect/secrets"
+
+# PostgreSQL configuration
+db_name: "agriconnect"
+db_user: "agriconnect"
+db_port: 5432
+
+# Set to true via `-e seed_db=true` to seed sample data
+seed_db: false
+
+# Set to false via `-e install_packages=false` for fast code/config-only updates
+install_packages: true
+
+# Non-secret defaults (override sensitive values in Ansible Vault: vault.yml)
+agromonitoring_base_url: "https://api.agromonitoring.com/agro/1.0"
+advisory_api_url: "http://127.0.0.1:8000"
+agro_api_url: "http://127.0.0.1:8000"

@@ -4,7 +4,10 @@
 !.env.example
 client_secrets.json
 gee_service_account.json
+farmx-demo/secrets/
 *.secret*
+.vault_pass*
+*.retry
 *.pem
 *.key
 

@@ -1,0 +1,413 @@
+---
+- name: Deploy FarmX & Disease Advisory API onto Shellbox MicroVM
+  hosts: all
+  become: false
+  gather_facts: true
+
+  pre_tasks:
+    - name: Verify local farmx repository exists on control machine
+      ansible.builtin.stat:
+        path: "{{ farmx_local_path }}/package.json"
+      delegate_to: localhost
+      register: farmx_repo_stat
+      tags: [always]
+
+    - name: Verify local disease-api repository exists on control machine
+      ansible.builtin.stat:
+        path: "{{ disease_api_local_path }}/requirements.txt"
+      delegate_to: localhost
+      register: disease_repo_stat
+      tags: [always]
+
+    - name: Fail if local repositories are missing
+      ansible.builtin.assert:
+        that:
+          - farmx_repo_stat.stat.exists
+          - disease_repo_stat.stat.exists
+        fail_msg: >-
+          Local repos not found. Expected {{ farmx_local_path }} and
+          {{ disease_api_local_path }} on the control machine.
+      tags: [always]
+
+    - name: Ensure rsync is installed on target instance
+      ansible.builtin.apt:
+        name: rsync
+        state: present
+        update_cache: true
+      tags: [always, sync]
+
+  tasks:
+    # --------------------------------------------------------------------------
+    # 1. Base Directories & Permissions
+    # --------------------------------------------------------------------------
+    - name: Create secrets directory with restricted permissions
+      ansible.builtin.file:
+        path: "{{ secrets_dir }}"
+        state: directory
+        owner: root
+        group: www-data
+        mode: "0750"
+      tags: [secrets]
+
+    - name: Create application and webroot directories
+      ansible.builtin.file:
+        path: "{{ item }}"
+        state: directory
+        owner: www-data
+        group: www-data
+        mode: "0755"
+      loop:
+        - /var/www
+        - "{{ advisory_remote_path }}"
+        - "{{ agriconnect_remote_path }}"
+        - /var/www/vhosts/htdocs
+      tags: [sync, config]
+
+    # --------------------------------------------------------------------------
+    # 2. Deploy Runtime Secrets from Ansible Vault
+    # --------------------------------------------------------------------------
+    - name: Render Google Earth Engine service account JSON
+      ansible.builtin.template:
+        src: templates/gee_service_account.json.j2
+        dest: "{{ secrets_dir }}/gee_service_account.json"
+        owner: root
+        group: www-data
+        mode: "0640"
+      no_log: true
+      tags: [secrets]
+
+    - name: Render Advisory API environment file
+      ansible.builtin.template:
+        src: templates/advisory.env.j2
+        dest: "{{ secrets_dir }}/advisory.env"
+        owner: root
+        group: www-data
+        mode: "0640"
+      no_log: true
+      tags: [secrets]
+
+    - name: Render AgriConnect environment file
+      ansible.builtin.template:
+        src: templates/agriconnect.env.j2
+        dest: "{{ secrets_dir }}/agriconnect.env"
+        owner: root
+        group: www-data
+        mode: "0640"
+      no_log: true
+      tags: [secrets]
+
+    # --------------------------------------------------------------------------
+    # 3. Sync Local Git Repositories via rsync (Private Repos Supported)
+    # --------------------------------------------------------------------------
+    - name: Rsync disease-api repository from local machine
+      ansible.posix.synchronize:
+        src: "{{ disease_api_local_path }}/"
+        dest: "{{ advisory_remote_path }}/"
+        delete: true
+        rsync_opts:
+          - "--exclude=.git/"
+          - "--exclude=venv/"
+          - "--exclude=.venv/"
+          - "--exclude=__pycache__/"
+          - "--exclude=.advisory_cache/"
+          - "--exclude=.env"
+          - "--exclude=client_secrets.json"
+          - "--exclude=*.pyc"
+      tags: [sync]
+
+    - name: Rsync farmx repository from local machine
+      ansible.posix.synchronize:
+        src: "{{ farmx_local_path }}/"
+        dest: "{{ agriconnect_remote_path }}/"
+        delete: true
+        rsync_opts:
+          - "--exclude=.git/"
+          - "--exclude=.next/"
+          - "--exclude=node_modules/"
+          - "--exclude=.env.local"
+          - "--exclude=.env.*.local"
+          - "--exclude=*.dump"
+      tags: [sync]
+
+    - name: Symlink runtime secret files into application directories
+      ansible.builtin.file:
+        src: "{{ item.src }}"
+        dest: "{{ item.dest }}"
+        state: link
+        force: true
+      loop:
+        - src: "{{ secrets_dir }}/agriconnect.env"
+          dest: "{{ agriconnect_remote_path }}/.env.local"
+        - src: "{{ secrets_dir }}/advisory.env"
+          dest: "{{ advisory_remote_path }}/.env"
+      tags: [secrets, sync]
+
+    # --------------------------------------------------------------------------
+    # 4. Install Python & Node.js Packages + Next.js Standalone Build
+    # --------------------------------------------------------------------------
+    - name: Install Python dependencies for Advisory FastAPI
+      ansible.builtin.shell: |
+        set -euo pipefail
+        pip3 install --no-cache-dir --break-system-packages --ignore-installed \
+          -r {{ advisory_remote_path }}/requirements.txt
+        rm -rf /usr/local/lib/python3.12/dist-packages/googleapiclient/discovery_cache/documents
+        find /usr/local/lib/python3.12/dist-packages/ -type d \
+          \( -name "tests" -o -name "test" -o -name "testing" \) -exec rm -rf {} + 2>/dev/null || true
+        rm -rf /root/.cache
+      args:
+        executable: /bin/bash
+      when: install_packages | bool
+      tags: [build]
+
+    - name: Install Node.js dependencies and build Next.js standalone bundle
+      ansible.builtin.shell: |
+        set -euo pipefail
+        export NODE_ENV=production
+        cd {{ agriconnect_remote_path }}
+        rm -rf node_modules .next
+        npm ci --legacy-peer-deps
+        npm run build
+        if [[ -d public ]]; then
+          cp -r public .next/standalone/
+        fi
+        cp -r .next/static .next/standalone/.next/
+        rm -rf node_modules /root/.npm .next/cache
+        ln -s .next/standalone/node_modules ./node_modules
+      args:
+        executable: /bin/bash
+      when: install_packages | bool
+      tags: [build]
+
+    - name: Set www-data ownership on web directories
+      ansible.builtin.file:
+        path: "{{ item }}"
+        owner: www-data
+        group: www-data
+        recurse: true
+      loop:
+        - "{{ advisory_remote_path }}"
+        - "{{ agriconnect_remote_path }}"
+        - /var/www/vhosts
+      tags: [sync, build]
+
+    # --------------------------------------------------------------------------
+    # 5. Install Nginx & systemd Unit Configurations
+    # --------------------------------------------------------------------------
+    - name: Copy Nginx site configuration
+      ansible.builtin.copy:
+        src: "{{ playbook_dir }}/../nginx/default.conf"
+        dest: /etc/nginx/sites-available/default
+        owner: root
+        group: root
+        mode: "0644"
+      tags: [config]
+
+    - name: Enable Nginx default site
+      ansible.builtin.file:
+        src: /etc/nginx/sites-available/default
+        dest: /etc/nginx/sites-enabled/default
+        state: link
+        force: true
+      tags: [config]
+
+    - name: Validate Nginx configuration
+      ansible.builtin.command: nginx -t
+      changed_when: false
+      tags: [config]
+
+    - name: Copy systemd service units
+      ansible.builtin.copy:
+        src: "{{ playbook_dir }}/../systemd/{{ item }}"
+        dest: "/etc/systemd/system/{{ item }}"
+        owner: root
+        group: root
+        mode: "0644"
+      loop:
+        - advisory-fastapi.service
+        - agriconnect.service
+      tags: [config]
+
+    - name: Reload systemd daemon
+      ansible.builtin.systemd:
+        daemon_reload: true
+      tags: [config, services]
+
+    # --------------------------------------------------------------------------
+    # 6. PostgreSQL 18 + PostGIS Initialization, Schema & Optional Seed
+    # --------------------------------------------------------------------------
+    - name: Ensure /etc/hosts resolves localhost and is world-readable
+      ansible.builtin.lineinfile:
+        path: /etc/hosts
+        regexp: '^127\.0\.0\.1\s+localhost'
+        line: "127.0.0.1 localhost"
+        mode: "0644"
+      tags: [db]
+
+    - name: Check existing PostgreSQL clusters
+      ansible.builtin.command: pg_lsclusters -h
+      register: pg_clusters
+      changed_when: false
+      tags: [db]
+
+    - name: Initialize default PostgreSQL cluster if none exists
+      ansible.builtin.shell: |
+        set -euo pipefail
+        PG_VER="$(ls -1 /usr/lib/postgresql 2>/dev/null | sort -V | tail -n 1)"
+        if [[ -n "$PG_VER" ]]; then
+          pg_createcluster "$PG_VER" main --start
+        fi
+      args:
+        executable: /bin/bash
+      when: pg_clusters.stdout | trim == ""
+      tags: [db]
+
+    - name: Ensure PostgreSQL directory and SSL key permissions
+      ansible.builtin.shell: |
+        set -euo pipefail
+        mkdir -p /var/run/postgresql
+        chown -R postgres:postgres /var/run/postgresql /var/lib/postgresql /etc/postgresql /var/log/postgresql 2>/dev/null || true
+        chmod 700 /var/lib/postgresql/*/main 2>/dev/null || true
+        if getent group ssl-cert >/dev/null 2>&1; then
+          usermod -aG ssl-cert postgres 2>/dev/null || true
+          chown root:ssl-cert /etc/ssl/private /etc/ssl/private/ssl-cert-snakeoil.key 2>/dev/null || true
+          chmod 710 /etc/ssl/private 2>/dev/null || true
+          chmod 640 /etc/ssl/private/ssl-cert-snakeoil.key 2>/dev/null || true
+        fi
+      args:
+        executable: /bin/bash
+      changed_when: false
+      tags: [db]
+
+    - name: Ensure PostgreSQL wrapper service is enabled
+      ansible.builtin.systemd:
+        name: postgresql
+        enabled: true
+      tags: [db, services]
+
+    - name: Start or restart PostgreSQL cluster if not accepting connections
+      ansible.builtin.shell: |
+        set -euo pipefail
+        if ! pg_isready -h 127.0.0.1 -p {{ db_port }} >/dev/null 2>&1; then
+          systemctl restart postgresql
+          systemctl restart "postgresql@*" 2>/dev/null || true
+          if ! pg_isready -h 127.0.0.1 -p {{ db_port }} >/dev/null 2>&1; then
+            PG_VER="$(pg_lsclusters -h | awk '{print $1; exit}')"
+            PG_NAME="$(pg_lsclusters -h | awk '{print $2; exit}')"
+            if [[ -n "${PG_VER:-}" && -n "${PG_NAME:-}" ]]; then
+              pg_ctlcluster "$PG_VER" "$PG_NAME" restart || true
+            fi
+          fi
+        fi
+      args:
+        executable: /bin/bash
+      tags: [db, services]
+
+    - name: Wait for PostgreSQL or capture diagnostics on failure
+      block:
+        - name: Wait for PostgreSQL to accept connections on port {{ db_port }}
+          ansible.builtin.wait_for:
+            host: 127.0.0.1
+            port: "{{ db_port }}"
+            timeout: 30
+      rescue:
+        - name: Collect PostgreSQL diagnostics
+          ansible.builtin.shell: |
+            pg_lsclusters || true
+            systemctl --no-pager --lines=30 status "postgresql*" || true
+            tail -n 40 /var/log/postgresql/*.log 2>/dev/null || true
+          register: pg_diag
+          changed_when: false
+        - name: Fail with PostgreSQL diagnostics
+          ansible.builtin.fail:
+            msg: "{{ pg_diag.stdout }}"
+      tags: [db, services]
+
+    - name: Create PostgreSQL role, database, and enable PostGIS
+      ansible.builtin.shell: |
+        set -euo pipefail
+        su - postgres -c "psql -tc \"SELECT 1 FROM pg_roles WHERE rolname='{{ db_user }}'\" | grep -q 1" || \
+          su - postgres -c "psql -c \"CREATE USER {{ db_user }} WITH PASSWORD '{{ vault_db_pass }}';\""
+        su - postgres -c "psql -c \"ALTER USER {{ db_user }} WITH PASSWORD '{{ vault_db_pass }}';\""
+        su - postgres -c "psql -tc \"SELECT 1 FROM pg_database WHERE datname='{{ db_name }}'\" | grep -q 1" || \
+          su - postgres -c "psql -c \"CREATE DATABASE {{ db_name }} OWNER {{ db_user }};\""
+        su - postgres -c "psql -c \"GRANT ALL PRIVILEGES ON DATABASE {{ db_name }} TO {{ db_user }};\""
+        su - postgres -c "psql -d {{ db_name }} -c \"CREATE EXTENSION IF NOT EXISTS postgis;\""
+      args:
+        executable: /bin/bash
+      no_log: true
+      tags: [db]
+
+    - name: Run AgriConnect database schema setup
+      ansible.builtin.command: npm run setup-db
+      args:
+        chdir: "{{ agriconnect_remote_path }}"
+      environment:
+        DATABASE_URL: "postgresql://{{ db_user }}:{{ vault_db_pass }}@127.0.0.1:{{ db_port }}/{{ db_name }}"
+      no_log: true
+      tags: [db]
+
+    - name: Run AgriConnect database seed script
+      ansible.builtin.command: npm run seed
+      args:
+        chdir: "{{ agriconnect_remote_path }}"
+      environment:
+        DATABASE_URL: "postgresql://{{ db_user }}:{{ vault_db_pass }}@127.0.0.1:{{ db_port }}/{{ db_name }}"
+      when: seed_db | bool
+      no_log: true
+      tags: [db]
+
+    - name: Vacuum and analyze PostgreSQL database
+      ansible.builtin.command: su - postgres -c "vacuumdb -d {{ db_name }} -z"
+      changed_when: false
+      tags: [db]
+
+    # --------------------------------------------------------------------------
+    # 7. Enable, Start & Verify All Services
+    # --------------------------------------------------------------------------
+    - name: Enable and restart Advisory FastAPI service
+      ansible.builtin.systemd:
+        name: advisory-fastapi.service
+        state: restarted
+        enabled: true
+      tags: [services]
+
+    - name: Wait for Advisory FastAPI /docs endpoint
+      ansible.builtin.uri:
+        url: "http://127.0.0.1:8000/docs"
+        status_code: 200
+      register: advisory_docs
+      retries: 30
+      delay: 2
+      until: advisory_docs.status == 200
+      tags: [services, verify]
+
+    - name: Enable and restart AgriConnect Next.js service
+      ansible.builtin.systemd:
+        name: agriconnect.service
+        state: restarted
+        enabled: true
+      tags: [services]
+
+    - name: Wait for AgriConnect Next.js port 3000
+      ansible.builtin.wait_for:
+        host: 127.0.0.1
+        port: 3000
+        timeout: 60
+      tags: [services, verify]
+
+    - name: Enable and reload/restart Nginx
+      ansible.builtin.systemd:
+        name: nginx
+        state: restarted
+        enabled: true
+      tags: [services]
+
+    - name: Verify live endpoints via Nginx on port 80
+      ansible.builtin.uri:
+        url: "{{ item }}"
+        status_code: 200
+      loop:
+        - "http://127.0.0.1/"
+        - "http://127.0.0.1/api/crops/"
+        - "http://127.0.0.1/advisory/docs"
+      tags: [verify]

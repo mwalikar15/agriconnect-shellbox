@@ -2,6 +2,8 @@
 
 ## Deployment Model: Container-as-Machine (Firecracker MicroVM with systemd)
 
+> **Updated Automated Workflow:** To deploy with **Ansible Vault** secrets, **`rsync`** from local private repos, and automated `systemctl` provisioning without GitLab deploy keys, see [`ANSIBLE_DEPLOYMENT_GUIDE.md`](./ANSIBLE_DEPLOYMENT_GUIDE.md) and [`farmx-demo/ansible/README.md`](../ansible/README.md). Sections below remain as architecture reference for the base OCI image and manual `setup.sh` flow.
+
 ---
 
 ## Table of Contents

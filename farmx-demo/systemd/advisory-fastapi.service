@@ -1,0 +1,22 @@
+[Unit]
+Description=ICAR PoP & IMD Advisory Intelligence FastAPI Service
+After=network.target
+Wants=network.target
+
+[Service]
+Type=simple
+User=www-data
+Group=www-data
+WorkingDirectory=/var/www/advisory-api
+EnvironmentFile=-/etc/agriconnect/secrets/advisory.env
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/usr/local/bin/uvicorn main:app --host 127.0.0.1 --port 8000 --workers 2 --timeout-keep-alive 30
+Restart=always
+RestartSec=3s
+LimitNOFILE=65535
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
+
